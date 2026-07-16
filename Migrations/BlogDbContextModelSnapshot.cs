@@ -37,6 +37,13 @@ namespace BlogApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Tutorials"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.Comment", b =>
@@ -102,6 +109,19 @@ namespace BlogApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "A sample course entry — edit this from the Courses page once you're logged in, or delete it and add your own.",
+                            Level = "Beginner",
+                            Technology = ".NET",
+                            ThumbnailUrl = "https://picsum.photos/seed/codewithjyoti-course/600/400",
+                            Title = "ASP.NET Core Web API from Scratch",
+                            Url = "https://learn.microsoft.com/aspnet/core"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.Post", b =>
@@ -140,6 +160,18 @@ namespace BlogApi.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Posts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 1,
+                            Content = "This is a sample post so the blog isn't empty on first run.\n\nLog in as admin, click Edit on this post to change it, or Delete it and write your first real one. You can attach a category, tags, and a cover image from the post editor.",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImageUrl = "https://picsum.photos/seed/codewithjyoti-post/1200/700",
+                            Summary = "A quick intro to what you'll find here — edit or delete this post any time.",
+                            Title = "Welcome to CodeWithJyoti"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.PostTag", b =>
@@ -155,6 +187,130 @@ namespace BlogApi.Migrations
                     b.HasIndex("TagId");
 
                     b.ToTable("PostTags");
+
+                    b.HasData(
+                        new
+                        {
+                            PostId = 1,
+                            TagId = 1
+                        });
+                });
+
+            modelBuilder.Entity("BlogApi.Models.SiteSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AboutUs")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactPhone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FacebookUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GitHubUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LinkedInUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TwitterUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("YouTubeUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SiteSettings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AboutUs = "CodeWithJyoti is a personal blog and content hub focused on .NET, SQL Server, and Azure — sharing what I learn while building real systems. Edit this from the admin Manage page.",
+                            ContactEmail = "hello@codewithjyoti.com",
+                            ContactPhone = "",
+                            FacebookUrl = "",
+                            GitHubUrl = "",
+                            LinkedInUrl = "",
+                            TwitterUrl = "",
+                            YouTubeUrl = ""
+                        });
+                });
+
+            modelBuilder.Entity("BlogApi.Models.Slide", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LinkText")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LinkUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Subtitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Slides");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ImageUrl = "https://picsum.photos/seed/codewithjyoti-slide1/1600/700",
+                            LinkText = "Read the Blog",
+                            LinkUrl = "/",
+                            SortOrder = 1,
+                            Subtitle = "Tutorials, courses, and videos on .NET, SQL Server, and Azure.",
+                            Title = "Welcome to CodeWithJyoti"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ImageUrl = "https://picsum.photos/seed/codewithjyoti-slide2/1600/700",
+                            LinkText = "Browse Courses",
+                            LinkUrl = "/courses",
+                            SortOrder = 2,
+                            Subtitle = "Real projects, real code — not just theory.",
+                            Title = "Learn .NET the Practical Way"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ImageUrl = "https://picsum.photos/seed/codewithjyoti-slide3/1600/700",
+                            LinkText = "Watch Videos",
+                            LinkUrl = "/videos",
+                            SortOrder = 3,
+                            Subtitle = "YouTube tutorials and behind-the-scenes videos.",
+                            Title = "Watch & Learn"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.Tag", b =>
@@ -172,6 +328,13 @@ namespace BlogApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = ".NET"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.Video", b =>
@@ -205,6 +368,17 @@ namespace BlogApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Videos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "A placeholder video entry. Edit or delete it from the Videos page once you're logged in.",
+                            Title = "Sample Video — Replace Me",
+                            Type = 0,
+                            Url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                        });
                 });
 
             modelBuilder.Entity("BlogApi.Models.Comment", b =>

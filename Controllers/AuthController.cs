@@ -40,7 +40,6 @@ public class AuthController : ControllerBase
         //var adminPasswordHash = _config["AdminUser:PasswordHash"];
         var hasher1 = new PasswordHasher<object>();
         var adminPasswordHash = hasher1.HashPassword(null, "codewithjyoti");
-
         if (string.IsNullOrEmpty(adminUsername) || string.IsNullOrEmpty(adminPasswordHash))
             return StatusCode(500, "Admin account is not configured. See AdminUser section in appsettings.json.");
 
